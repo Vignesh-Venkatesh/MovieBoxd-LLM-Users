@@ -57,7 +57,7 @@ func GetUserMovieStatus(c *client.Client, username string, movieID int) (movieSt
 		return movieStatus{}, fmt.Errorf("[ERROR] failed to parse status response: %w", err)
 	}
 
-	logger.Log("[SUCCESS] fetched user movie status", "success")
+	// logger.Log("[SUCCESS] fetched user movie status", "success")
 	return res.Data, nil
 }
 
@@ -77,7 +77,7 @@ func MarkWatched(c *client.Client, username string, movieID int) error {
 		return err
 	}
 
-	logMsg := fmt.Sprintf("[WATCHED] %s\n", resp.Msg)
+	logMsg := fmt.Sprintf("[WATCHED] %s", resp.Msg)
 	logger.Log(logMsg, "info")
 	return nil
 }
@@ -98,7 +98,7 @@ func MarkFavorited(c *client.Client, username string, movieID int) error {
 		return err
 	}
 
-	logMsg := fmt.Sprintf("[FAVORITED] %s\n", resp.Msg)
+	logMsg := fmt.Sprintf("[FAVORITED] %s", resp.Msg)
 	logger.Log(logMsg, "info")
 	return nil
 }
@@ -119,7 +119,7 @@ func MarkWatchlisted(c *client.Client, username string, movieID int) error {
 		return err
 	}
 
-	logMsg := fmt.Sprintf("[WATCHLISTED] %s\n", resp.Msg)
+	logMsg := fmt.Sprintf("[WATCHLISTED] %s", resp.Msg)
 	logger.Log(logMsg, "info")
 	return nil
 }
@@ -140,7 +140,7 @@ func PostReview(c *client.Client, username string, movieID int, rating int, revi
 		return err
 	}
 
-	logMsg := fmt.Sprintf("[REVIEWED] %s\n", resp.Msg)
+	logMsg := fmt.Sprintf("[REVIEWED] %s", resp.Msg)
 	logger.Log(logMsg, "info")
 	return nil
 }

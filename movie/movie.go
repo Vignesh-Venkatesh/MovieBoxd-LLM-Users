@@ -44,7 +44,7 @@ func FetchById(c *client.Client, id int) (Movie, error) {
 		return Movie{}, fmt.Errorf("[ERROR] empty movie returned for id %d: %s", id, res.Msg)
 	}
 
-	logger.Log("[SUCCESS] successful: FetchById", "success")
+	// logger.Log("[SUCCESS] successful: FetchById", "success")
 	return res.Data, nil
 }
 

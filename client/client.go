@@ -7,8 +7,6 @@ import (
 	"io"
 	"net/http"
 	"time"
-
-	"github.com/Vignesh-Venkatesh/MovieBoxd-LLM-Users/logger"
 )
 
 type Client struct {
@@ -78,7 +76,7 @@ func (c *Client) Login(email string, password string) error {
 
 	// storing the token for subsequent requests
 	c.token = loginResp.Session.AccessToken
-	logger.Log("[SUCCESS] token set", "success")
+	// logger.Log("[SUCCESS] token set", "success")
 	return nil
 }
 
@@ -109,7 +107,7 @@ func (c *Client) Get(path string) ([]byte, int, error) {
 		return nil, res.StatusCode, fmt.Errorf("[ERROR] failed to read GET response: %w", err)
 	}
 
-	logger.Log("[SUCCESS] successful GET request", "success")
+	// logger.Log("[SUCCESS] successful GET request", "success")
 
 	return body, res.StatusCode, nil
 }
@@ -147,6 +145,6 @@ func (c *Client) Post(path string, payload any) ([]byte, int, error) {
 		return nil, res.StatusCode, fmt.Errorf("[ERROR] failed to read POST response: %w", err)
 	}
 
-	logger.Log("[SUCCESS] successful POST request", "success")
+	// logger.Log("[SUCCESS] successful POST request", "success")
 	return resBody, res.StatusCode, nil
 }
