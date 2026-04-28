@@ -6,6 +6,7 @@ import (
 	"github.com/Vignesh-Venkatesh/MovieBoxd-LLM-Users/client"
 	"github.com/Vignesh-Venkatesh/MovieBoxd-LLM-Users/config"
 	"github.com/Vignesh-Venkatesh/MovieBoxd-LLM-Users/logger"
+	"github.com/Vignesh-Venkatesh/MovieBoxd-LLM-Users/movie"
 )
 
 func main() {
@@ -49,4 +50,10 @@ func main() {
 		return
 	}
 	fmt.Println(string(resp))
+
+	fmt.Println()
+
+	// movie
+	movie.FetchRandom(c, cfg.SeedMovies)
+
 }
